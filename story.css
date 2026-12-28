@@ -4,7 +4,8 @@
 .story-canvas { display: none; }
 .story-stage { display: grid; gap: clamp(3rem, 7vw, 6rem); }
 .story-text { font-size: clamp(2rem, 4.8vw, 4.5rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.25; }
-.story-name { text-transform: uppercase; font-weight: 800; }
+.story-name { text-transform: uppercase; font-weight: 800; white-space: nowrap; }
+.word, .letter, .title, .swap, span.line { display: inline-block; }
 .turn { margin-top: 0.35em; }
 .ordinary, .epic { white-space: nowrap; text-transform: uppercase; line-height: 1; }
 .ordinary { font-size: clamp(1.35rem, 2.9vw, 2.6rem); font-weight: 400; letter-spacing: 0.02em; margin-bottom: clamp(-5rem, -5.5vw, -2.25rem); }
@@ -12,13 +13,13 @@
 
 /* 고정 장면 */
 .story:has(.is-pinned) { padding: 0; }
-.story-scroll.is-pinned { height: 680vh; }
+.story-scroll.is-pinned { position: relative; height: 900vh; height: 900svh; }
 .is-pinned .story-stage { position: sticky; top: 0; display: block; height: 100vh; height: 100svh; overflow: hidden; }
 .is-pinned .story-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .is-pinned .story-text { position: absolute; left: var(--gutter); top: 50%; translate: 0 -50%; visibility: hidden; }
 .is-pinned .story-text:not(.ordinary, .epic) { font-size: min(4.8vw, 9.5vh); }
 .is-pinned .story-text.is-on { visibility: visible; }
-.is-pinned .story-text.is-on:not(.epic) { animation: story-in 500ms var(--ease); }
+.is-pinned .story-text.is-on:not(.epic, .is-carried) { animation: story-in 500ms var(--ease); }
 .is-pinned .story-center.is-on { animation-duration: 900ms; }
 
 /* 앞 문장이 물러나고, 뒤 문장이 또렷하게 들어온다. */

@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="ways.css">
   <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="steps.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -63,13 +64,13 @@
       <div class="story-scroll">
         <div class="story-stage">
           <canvas class="story-canvas" aria-hidden="true"></canvas>
-          <div class="story-text" data-text="name"><p lang="la" class="story-name">Omnibus.</p><p>라틴어로,</p><p><em>모든 이를 위하여.</em></p></div>
+          <div class="story-text" data-text="name"><p lang="la" class="story-name"><span class="word">Omnibus</span><span class="line">.</span></p><p class="line">라틴어로,</p><p class="line"><em>모든 이를 위하여.</em></p></div>
           <div class="story-text" data-text="drama">
-            <p class="setup"><em>옴니버스 드라마.</em><br>저마다 다른 인물,<br>저마다 다른 이야기.</p>
+            <p class="setup"><em class="story-name title" lang="en"><span class="word">Omnibus</span> <span class="joined-word">Drama</span></em><br><span class="line">저마다 다른 <span class="swap">인물,</span></span><br><span class="line">저마다 다른 <span class="swap">이야기.</span></span></p>
             <p class="turn">그러나,<br><em>하나의</em> 주제,<br><em>하나의</em> 이야기.</p>
           </div>
           <div class="story-text" data-text="bible">
-            <p class="setup"><em>성경</em>이 그렇습니다.<br>저마다 다른 시대,<br>저마다 다른 사람들.</p>
+            <p class="setup"><span class="title"><em>성경</em>이 그렇습니다.</span><br><span class="line">저마다 다른 <span class="swap">시대,</span></span><br><span class="line">저마다 다른 <span class="swap">사람들.</span></span></p>
             <p class="turn">그러나,<br><em>하나의</em> 주제,<br><em>하나의</em> 이야기.</p>
           </div>
           <p class="story-text story-center story-christ" data-text="christ"><em>예수 그리스도.</em></p>
@@ -80,7 +81,7 @@
       </div>
     </section>
 
-    <section class="worship" id="worship" aria-labelledby="worship-title">
+    <section class="worship stop" id="worship" aria-labelledby="worship-title">
       <h2 id="worship-title" data-reveal>매주 주일<br><em>낮 11시 45분.</em></h2>
       <div class="worship-info" data-reveal>
         <p class="countdown">다음 예배까지 <strong data-countdown>주일 낮 11시 45분</strong></p>
@@ -94,11 +95,11 @@
       </ol>
     </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
+    <section class="about stop" id="about" aria-labelledby="about-title">
       <h2 id="about-title" data-reveal>성경의 <em>이야기</em>를<br>우리의 <em>이야기</em>로.</h2>
     </section>
 
-    <section class="messages" id="messages" aria-labelledby="messages-title">
+    <section class="messages stop" id="messages" aria-labelledby="messages-title">
       <div class="messages-head">
         <h2 id="messages-title">주일 말씀.</h2>
         <div class="switch" role="group" aria-label="목록 종류">
@@ -114,7 +115,7 @@
       </div>
     </section>
 
-    <section class="study" id="study" aria-labelledby="study-title">
+    <section class="study stop" id="study" aria-labelledby="study-title">
       <div class="study-head" data-reveal>
         <h2 id="study-title">함께 공부하고,<br>함께 기도합니다.</h2>
         <p>2027년 1/4분기 스터디</p>
@@ -140,7 +141,7 @@
       </div>
     </section>
 
-    <section class="visit" id="visit" aria-labelledby="visit-title">
+    <section class="visit stop" id="visit" aria-labelledby="visit-title">
       <h2 id="visit-title" data-reveal>당신의 <em>이야기</em>를<br>기다립니다.</h2>
       <p class="visit-address" data-reveal><a href="https://www.instagram.com/omnibus_church" target="_blank" rel="noopener noreferrer">@omnibus_church</a></p>
       <p class="visit-ease" data-reveal>오시기 전에 궁금한 것만 물어보셔도 괜찮습니다.</p>

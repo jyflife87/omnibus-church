@@ -1,5 +1,8 @@
 import { linkNearest } from './graph.js'
-import { arrange, SCENES, sceneAt } from './story-scenes.js'
+import { prepareHandover, splitLetters } from './carry.js'
+import { addStops } from './stepper.js'
+import { stepAt } from './steps.js'
+import { arrange, SCENES } from './story-scenes.js'
 
 const MAX_PIXEL_RATIO = 2
 const FOLLOW_SPEED = 4.5
@@ -176,17 +179,32 @@ export function startStory(scroll) {
   // 화면에는 한 장면씩 보이지만 스크린 리더는 전체 문구를 한 번에 읽게 한다.
   scroll.setAttribute('role', 'img')
   scroll.setAttribute('aria-label', texts.map((node) => node.innerText.trim().replace(/\s+/g, ' ')).join(' '))
+  scroll.querySelectorAll('.joined-word').forEach(splitLetters)
   scroll.classList.add('is-pinned')
+  addStops(scroll, SCENES.length)
+  const stage = scroll.querySelector('.story-stage')
   const painter = createPainter(scroll.querySelector('.story-canvas'))
   let current = -1
+  let shown = null
+
+  const showText = (name) => {
+    const next = texts.find((node) => node.dataset.text === name)
+    if (next === shown) return
+    const play = prepareHandover(shown, next)
+    texts.forEach((node) => {
+      node.classList.toggle('is-on', node === next)
+      node.classList.toggle('is-carried', node === next && play !== null)
+    })
+    play?.()
+    shown = next
+  }
 
   const update = () => {
-    const travel = scroll.offsetHeight - window.innerHeight
-    const index = sceneAt(-scroll.getBoundingClientRect().top / travel)
+    const index = stepAt(-scroll.getBoundingClientRect().top, stage.offsetHeight, SCENES.length)
     if (index === current) return
     current = index
     const scene = SCENES[index]
-    texts.forEach((node) => node.classList.toggle('is-on', node.dataset.text === scene.text))
+    showText(scene.text)
     scroll.classList.toggle('is-joined', scene.joined)
     painter.show(scene)
   }

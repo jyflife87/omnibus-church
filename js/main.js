@@ -1,34 +1,49 @@
-import { beatAt, TOGETHER } from './beats.js'
 import { loadPosts } from './feed.js'
 import { startGather } from './gather.js'
 import { formatRemaining, nextService } from './schedule.js'
+import { addStops, startStepper } from './stepper.js'
+import { stepAt } from './steps.js'
 import { startStory } from './story.js'
+import { startWays } from './ways.js'
 
 const BLOG_URL = 'https://omnibuschurch.blogspot.com'
 const POST_LIMIT = 6
 const COUNTDOWN_REFRESH_MS = 30_000
+const HERO_STEPS = 2
+const GATHER_MS = 1900
+const MAX_FRAME_MS = 50
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const $ = (selector) => document.querySelector(selector)
 const $$ = (selector) => [...document.querySelectorAll(selector)]
 
+/** 목표가 바뀌면 스크롤 속도와 상관없이 같은 빠르기로 따라간다. */
+function createFollower(getGoal) {
+  let value = getGoal()
+  let last = performance.now()
+  return () => {
+    const now = performance.now()
+    const reach = Math.min(MAX_FRAME_MS, now - last) / GATHER_MS
+    last = now
+    value += Math.min(reach, Math.max(-reach, getGoal() - value))
+    return value
+  }
+}
+
 function setupHero() {
   const hero = $('.hero')
-  const progress = () => {
-    const travel = hero.offsetHeight - window.innerHeight
-    return travel > 0 ? Math.min(1, Math.max(0, window.scrollY / travel)) : 1
-  }
-  const gathered = () => Math.min(1, progress() / 0.72)
+  const stage = $('.hero-stage')
+  if (!still) addStops(hero, HERO_STEPS)
+  const step = () => (still ? 1 : stepAt(window.scrollY, stage.offsetHeight, HERO_STEPS))
   const update = () => {
-    const p = progress()
-    hero.dataset.scene = still || p > 0.5 ? 'one' : 'many'
+    hero.dataset.scene = step() === 1 ? 'one' : 'many'
     $('.site-header').classList.toggle('is-past-hero', window.scrollY > hero.offsetHeight - 80)
   }
   update()
   addEventListener('scroll', update, { passive: true })
   document.fonts.load('800 100px "Pretendard Variable"', 'OMNIBUS')
     .catch(() => [])
-    .then(() => startGather($('.hero-canvas'), gathered, still))
+    .then(() => startGather($('.hero-canvas'), createFollower(step), still))
 }
 
 function setupMenu() {
@@ -65,31 +80,9 @@ function setupReveal() {
       entry.target.classList.add('is-visible')
       observer.unobserve(entry.target)
     })
-  }, { rootMargin: '0px 0px -12% 0px' })
+  })
   $$('[data-reveal]').forEach((node) => observer.observe(node))
   document.documentElement.classList.add('has-motion')
-}
-
-function setupWays() {
-  if (still) return
-  const ways = $('.ways')
-  const beats = $$('.beat')
-  const update = () => {
-    const travel = ways.offsetHeight - window.innerHeight
-    const { beat, acted } = beatAt(-ways.getBoundingClientRect().top / travel)
-    beats.forEach((node, index) => {
-      node.classList.toggle('is-on', index === beat)
-      node.classList.toggle('is-acted', index === beat && acted)
-    })
-    ways.classList.toggle('is-together', beat === TOGETHER)
-  }
-  // 화면에는 한 박자씩 보이지만 스크린 리더는 전체 문구를 한 번에 읽게 한다.
-  ways.setAttribute('role', 'img')
-  ways.setAttribute('aria-label', beats.map((node) => node.textContent.trim()).join(' '))
-  ways.classList.add('is-pinned')
-  update()
-  addEventListener('scroll', update, { passive: true })
-  addEventListener('resize', update)
 }
 
 function createPost(post) {
@@ -138,6 +131,10 @@ setupMenu()
 setupCountdown()
 setupPosts()
 setupReveal()
-if (!still) startStory($('.story-scroll'))
-setupWays()
 setupHero()
+if (!still) {
+  document.documentElement.classList.add('is-stepped')
+  startStory($('.story-scroll'))
+  startWays($('.ways'))
+  startStepper()
+}

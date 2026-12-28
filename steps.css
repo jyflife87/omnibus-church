@@ -1,0 +1,21 @@
+/* 한 번에 한 장면. 휠과 키보드는 stepper.js가, 손가락은 아래 스크롤 스냅이 맡는다. */
+.is-stepped { scroll-behavior: auto; scroll-padding-top: 0; }
+i.stop { position: absolute; z-index: -1; left: 0; width: 100%; height: 100vh; height: 100svh; pointer-events: none; }
+
+/* 고정 장면이 아닌 곳도 한 화면을 한 장면으로 쓴다. */
+.is-stepped section.stop { min-height: 100vh; min-height: 100svh; padding-block: clamp(5rem, 10vh, 9rem); align-content: center; }
+/* 바닥글은 마지막 장면 안 아래쪽에 놓는다. */
+.is-stepped { --footer: 5rem; }
+.is-stepped .visit.stop { padding-bottom: var(--footer); }
+.is-stepped .site-footer { position: relative; margin-top: calc(var(--footer) * -1); padding-block: 1.5rem; background: none; color: #d5d0e2; }
+@media (max-width: 520px) { .is-stepped { --footer: 7rem; } }
+.is-stepped .study-list { margin-block: clamp(1.75rem, 4vh, 4rem) clamp(1.75rem, 4vh, 3rem); }
+.is-stepped .study-list li { padding-block: clamp(1rem, 2.1vh, 1.5rem); }
+
+@media (pointer: coarse) {
+  .is-stepped { scroll-snap-type: y mandatory; }
+  .is-stepped .stop { scroll-snap-align: start; scroll-snap-stop: always; }
+  .is-stepped .site-footer { scroll-snap-align: end; }
+  /* 휴대폰 주소창이 접히며 늘어난 만큼 비워, 다음 장면이 아래에 비치지 않게 한다. */
+  .is-stepped .hero, .is-stepped .story-scroll, .is-stepped .ways { box-sizing: content-box; padding-bottom: calc(100lvh - 100svh); }
+}

@@ -59,7 +59,7 @@ section { padding: var(--section) var(--gutter); }
 .button-quiet:hover { background: #383249; }
 
 /* 첫 장면: 흩어진 빛이 이름으로 모인다 */
-.hero { height: 280vh; padding: 0; color: var(--text); background: var(--night); }
+.hero { position: relative; height: 200vh; height: 200svh; padding: 0; color: var(--text); background: var(--night); }
 .hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero h1 { position: absolute; inset: 0; }

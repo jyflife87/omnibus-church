@@ -18,15 +18,6 @@ export const SCENES = [
   { text: 'epic', form: 'around', joined: false },
 ]
 
-/**
- * 고정 장면의 진행도를 장면 번호로 바꾼다.
- * @param {number} progress 0에서 1
- * @returns {number}
- */
-export function sceneAt(progress) {
-  return Math.min(SCENES.length - 1, Math.max(0, Math.floor(progress * SCENES.length)))
-}
-
 /** 점이 놓일 자리. 가로 화면은 글 오른쪽, 세로 화면은 글 아래다. */
 function fieldOf({ width, height }) {
   return width > height
