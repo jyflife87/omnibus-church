@@ -1,10 +1,8 @@
 const BEAT_COUNT = 3
-// 세 박자가 끝난 뒤 차례로 이어지는 장면.
+// 세 박자가 끝난 뒤 한 화면에 모이는 장면.
 export const TOGETHER = BEAT_COUNT
-export const ORDINARY = BEAT_COUNT + 1
-export const EPIC = BEAT_COUNT + 2
-// 박자마다 대상과 동작 두 걸음, 그 뒤 장면마다 한 걸음.
-export const BEAT_STEPS = BEAT_COUNT * 2 + 3
+// 박자마다 대상과 동작 두 걸음, 마지막에 모이는 한 걸음.
+export const BEAT_STEPS = BEAT_COUNT * 2 + 1
 
 /**
  * 고정 장면의 진행도를 박자로 바꾼다.

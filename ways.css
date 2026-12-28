@@ -1,12 +1,11 @@
-/* 하나님께 청종. 이웃에게 경청. 세상에서 증언. Ordinary Stories, One Epic. */
-.ways { margin-top: clamp(4rem, 9vw, 8rem); }
+/* 하나님께 청종. 이웃에게 경청. 세상에서 증언. */
 /* 예배, 방문 제목과 같은 크기를 쓴다. 한 박자일 때와 셋이 모일 때의 크기도 같다. */
 .beat { position: relative; width: fit-content; font-size: min(var(--display), 20vh); font-weight: 700; letter-spacing: -0.035em; line-height: 1.2; white-space: nowrap; }
 .beat strong { font-weight: inherit; color: var(--violet); }
 .beat strong, .beat span { display: inline-block; }
 
 /* 고정 장면: 부드럽게 흐르지 않고 한 박자씩 끊어서 바뀐다. 각 줄은 처음부터 제자리에 있다. */
-.ways.is-pinned { height: 540vh; margin-inline: calc(var(--gutter) * -1); }
+.ways.is-pinned { height: 420vh; margin-inline: calc(var(--gutter) * -1); }
 .is-pinned .ways-stage { position: sticky; top: 0; display: grid; align-content: center; height: 100vh; height: 100svh; padding: 0 var(--gutter); overflow: hidden; }
 .is-pinned .beat, .is-pinned .beat span { visibility: hidden; }
 .is-pinned .beat.is-on, .is-pinned .beat.is-acted span,
@@ -46,22 +45,6 @@
 }
 .is-pinned .beat-world.is-acted i { --dot: var(--violet); z-index: 1; clip-path: inset(-1em -6em -1em -1em); animation: spread 620ms 160ms cubic-bezier(0.3, 0, 0.2, 1) backwards; }
 @keyframes spread { from { clip-path: inset(-1em -6em -1em 4.2em); } }
-
-/* 마무리: 세 줄이 점으로 흩어지고, 작은 문구 뒤 한 박자 까매졌다가 큰 문구가 나온다. */
-.finale { margin-top: clamp(2rem, 5vw, 4rem); line-height: 1; }
-.ordinary, .epic { display: block; white-space: nowrap; text-transform: uppercase; }
-.ordinary { font-size: clamp(1.35rem, 2.9vw, 2.6rem); font-weight: 400; letter-spacing: 0.02em; }
-/* 첫 화면의 OMNIBUS(화면 폭의 86%)와 같은 글자 크기다. */
-.epic { margin-top: 0.1em; font-size: min(18.63vw, 70vh); font-weight: 800; letter-spacing: -0.045em; color: var(--violet); }
-.is-pinned .finale { position: absolute; inset: 0 var(--gutter); margin: 0; }
-.is-pinned .ordinary, .is-pinned .epic { position: absolute; top: 50%; left: 0; margin: 0; translate: 0 -50%; visibility: hidden; }
-.is-ordinary .ordinary { visibility: visible; animation: cut 130ms 260ms cubic-bezier(0.2, 0, 0, 1) backwards, appear 1ms 260ms backwards; }
-.is-epic .epic { visibility: visible; animation: strike 200ms 300ms cubic-bezier(0.2, 0, 0, 1) backwards, appear 1ms 300ms backwards; }
-@keyframes strike { from { transform: scale(1.35); } }
-@keyframes appear { from { opacity: 0; } }
-
-.ways-canvas { display: none; }
-.is-pinned .ways-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 
 @media (max-width: 820px) {
   .beat { font-size: min(clamp(2.6rem, 12.5vw, 6rem), 20vh); }

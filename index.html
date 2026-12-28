@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="ways.css">
+  <link rel="stylesheet" href="story.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -30,14 +31,14 @@
 
   <header class="site-header">
     <a class="brand" href="#top">옴니버스교회</a>
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
     <nav id="site-nav" aria-label="주 메뉴">
+      <a href="#story">교회 소개</a>
       <a href="#worship">예배</a>
-      <a href="#about">교회 소개</a>
       <a href="#messages">설교와 주보</a>
       <a href="#study">스터디</a>
-      <a href="#visit">처음 오셨나요</a>
     </nav>
+    <a class="button header-visit" href="#visit">처음 방문</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
   </header>
 
   <main id="main">
@@ -48,12 +49,33 @@
           <span class="line-many">작은 <em>이야기</em>가<br>모여</span>
           <span class="line-one">위대한 <em>이야기</em>로 하나되는 교회.</span>
         </h1>
-        <p class="hero-next">다음 예배까지 <strong data-countdown>주일 낮 11시 45분</strong></p>
         <div class="hero-actions">
-          <a class="button" href="#about">교회 소개</a>
+          <a class="button" href="#story">교회 소개</a>
           <a class="button button-quiet" href="#messages">설교 듣기</a>
           <a class="button button-quiet" href="#study">스터디</a>
           <a class="button button-quiet" href="#visit">처음 방문</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="story" aria-labelledby="story-title">
+      <h2 class="visually-hidden" id="story-title">옴니버스라는 이름</h2>
+      <div class="story-scroll">
+        <div class="story-stage">
+          <canvas class="story-canvas" aria-hidden="true"></canvas>
+          <div class="story-text" data-text="name"><p lang="la" class="story-name">Omnibus.</p><p>라틴어로,</p><p><em>모든 이를 위하여.</em></p></div>
+          <div class="story-text" data-text="drama">
+            <p class="setup"><em>옴니버스 드라마.</em><br>저마다 다른 인물,<br>저마다 다른 이야기.</p>
+            <p class="turn">그러나,<br><em>하나의</em> 주제,<br><em>하나의</em> 이야기.</p>
+          </div>
+          <div class="story-text" data-text="bible">
+            <p class="setup"><em>성경</em>이 그렇습니다.<br>저마다 다른 시대,<br>저마다 다른 사람들.</p>
+            <p class="turn">그러나,<br><em>하나의</em> 주제,<br><em>하나의</em> 이야기.</p>
+          </div>
+          <p class="story-text story-center story-christ" data-text="christ"><em>예수 그리스도.</em></p>
+          <p class="story-text story-center" data-text="invite">그리고 지금, <br>당신의 작은 이야기도, <br><em>위대한 이야기</em>로.</p>
+          <p class="story-text ordinary" data-text="ordinary" lang="en">Ordinary Stories,</p>
+          <p class="story-text epic" data-text="epic" lang="en">One Epic.</p>
         </div>
       </div>
     </section>
@@ -62,24 +84,18 @@
       <h2 id="worship-title" data-reveal>매주 주일<br><em>낮 11시 45분.</em></h2>
       <div class="worship-info" data-reveal>
         <p class="countdown">다음 예배까지 <strong data-countdown>주일 낮 11시 45분</strong></p>
-        <p>말씀을 찬찬히 살펴보는 설교와 차분한 찬양으로 예배합니다. 약 80분 동안 드리고, 예배 뒤에는 함께 이야기하고 기도합니다.</p>
-        <p>개척을 준비하며 모이고 있어 장소는 매주 공지합니다. 오시기 전에 <a href="#visit">연락해 주세요</a>.</p>
+        <p>개척을 준비하며 인천·경기 서부에서 공간을 대여하여 예배드립니다. 장소는 매주 안내해 드리니, 오시기 전에 <a href="#visit">연락해 주세요</a>.</p>
       </div>
+      <ol class="sunday" aria-label="주일의 흐름" data-reveal>
+        <li><h3>준비</h3><p>함께 예배할 자리를 준비합니다.</p></li>
+        <li><h3>커피와 티타임</h3><p>차 한 잔 나누며 인사합니다.</p></li>
+        <li class="sunday-main"><h3>예배 <span>11:45</span></h3><p>찬양하고, 말씀을 듣고, 기도합니다.</p></li>
+        <li><h3>식사와 교제</h3><p>함께 먹으며 이야기를 나눕니다.</p></li>
+      </ol>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
-      <h2 id="about-title" data-reveal>성경의 <em>이야기</em>를<br>우리들의 <em>이야기</em>로.</h2>
-      <div class="ways">
-        <div class="ways-stage">
-          <canvas class="ways-canvas" aria-hidden="true"></canvas>
-          <ul>
-            <li class="beat beat-god"><strong>하나님께</strong> <span>청종.</span></li>
-            <li class="beat beat-neighbor"><strong>이웃에게</strong> <span>경청.</span></li>
-            <li class="beat beat-world"><strong>세상에서</strong> <span>증언.</span><i></i></li>
-          </ul>
-          <p class="finale" lang="en"><span class="ordinary">Ordinary Stories,</span> <strong class="epic">One Epic.</strong></p>
-        </div>
-      </div>
+      <h2 id="about-title" data-reveal>성경의 <em>이야기</em>를<br>우리의 <em>이야기</em>로.</h2>
     </section>
 
     <section class="messages" id="messages" aria-labelledby="messages-title">
@@ -101,20 +117,33 @@
     <section class="study" id="study" aria-labelledby="study-title">
       <div class="study-head" data-reveal>
         <h2 id="study-title">함께 공부하고,<br>함께 기도합니다.</h2>
-        <p>2026년 4/4분기 스터디</p>
+        <p>2027년 1/4분기 스터디</p>
       </div>
       <ul class="study-list">
-        <li data-reveal><h3>참된 신앙과 거짓신앙</h3><p>내 신앙의 동기를 돌아봅니다.</p><span>주 1회, 8주</span></li>
-        <li data-reveal><h3>의심후에</h3><p>어려운 질문을 솔직하게 꺼내놓습니다.</p><span>주 1회, 6주</span></li>
-        <li data-reveal><h3>인간의 품격</h3><p>하나님의 시선으로 나다움을 찾아갑니다.</p><span>주 1회, 8주</span></li>
-        <li data-reveal><h3>완벽한 부모란 없다</h3><p>부모와 자녀가 함께 자라갑니다.</p><span>주 1회, 6주</span></li>
+        <li data-reveal><h3>은혜는 대대로</h3><p>열 세대까지 믿음의 유산을 남기는 가정을 세웁니다.</p><span>6주</span></li>
+        <li data-reveal><h3>영적 침체와 부흥</h3><p>마틴 로이드 존스에게 배웁니다.</p><span>12주</span></li>
+        <li data-reveal><h3>AI 블루 시대, 교회의 응답</h3><p>AI 시대의 불안과 우울 앞에서 교회의 길을 찾습니다.</p><span>6주</span></li>
+        <li data-reveal><h3>참된 교회로 돌아오라!</h3><p>복음에 입각한 건강한 교회론을 배웁니다.</p><span>8주</span></li>
       </ul>
-      <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLScIZwOfpysovRioZJ35CL-sain_PXSa8dKS-BEGd_7aEAnCGw/viewform" target="_blank" rel="noopener noreferrer">스터디 신청하기</a>
+      <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSfnh3LxFbmByALm30nIMD8zYIfE9xmiShKtQxorIwlvYrBN1g/viewform" target="_blank" rel="noopener noreferrer">스터디 신청하기</a>
+    </section>
+
+    <section class="answer" aria-label="청종, 경청, 증언">
+      <div class="ways">
+        <div class="ways-stage">
+          <ul>
+            <li class="beat beat-god"><strong>하나님께</strong> <span>청종.</span></li>
+            <li class="beat beat-neighbor"><strong>이웃에게</strong> <span>경청.</span></li>
+            <li class="beat beat-world"><strong>세상에서</strong> <span>증언.</span><i></i></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="visit" id="visit" aria-labelledby="visit-title">
       <h2 id="visit-title" data-reveal>당신의 <em>이야기</em>를<br>기다립니다.</h2>
       <p class="visit-address" data-reveal><a href="https://www.instagram.com/omnibus_church" target="_blank" rel="noopener noreferrer">@omnibus_church</a></p>
+      <p class="visit-ease" data-reveal>오시기 전에 궁금한 것만 물어보셔도 괜찮습니다.</p>
       <p data-reveal>인스타그램 메시지로 성함과 방문하실 주일을 남겨주시면 오시는 길을 자세히 안내해 드립니다.</p>
       <div class="visit-actions">
         <a class="button" href="https://www.instagram.com/omnibus_church" target="_blank" rel="noopener noreferrer">인스타그램으로 문의</a>

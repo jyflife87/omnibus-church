@@ -1,8 +1,8 @@
-import { beatAt, EPIC, ORDINARY, TOGETHER } from './beats.js'
+import { beatAt, TOGETHER } from './beats.js'
 import { loadPosts } from './feed.js'
 import { startGather } from './gather.js'
-import { createScatter } from './scatter.js'
 import { formatRemaining, nextService } from './schedule.js'
+import { startStory } from './story.js'
 
 const BLOG_URL = 'https://omnibuschurch.blogspot.com'
 const POST_LIMIT = 6
@@ -74,15 +74,6 @@ function setupWays() {
   if (still) return
   const ways = $('.ways')
   const beats = $$('.beat')
-  const scatter = createScatter($('.ways-canvas'), $$('.beat strong, .beat span'), $('.ordinary'))
-  let current = -1
-  let stageWidth = window.innerWidth
-  const resize = () => {
-    update()
-    // 휴대폰 주소창이 접힐 때는 폭이 그대로이므로 다시 흩뜨리지 않는다.
-    if (window.innerWidth !== stageWidth && current === ORDINARY) scatter.play()
-    stageWidth = window.innerWidth
-  }
   const update = () => {
     const travel = ways.offsetHeight - window.innerHeight
     const { beat, acted } = beatAt(-ways.getBoundingClientRect().top / travel)
@@ -90,21 +81,15 @@ function setupWays() {
       node.classList.toggle('is-on', index === beat)
       node.classList.toggle('is-acted', index === beat && acted)
     })
-    if (beat === current) return
-    current = beat
     ways.classList.toggle('is-together', beat === TOGETHER)
-    ways.classList.toggle('is-ordinary', beat === ORDINARY)
-    ways.classList.toggle('is-epic', beat === EPIC)
-    if (beat === ORDINARY) scatter.play()
-    else scatter.stop()
   }
   // 화면에는 한 박자씩 보이지만 스크린 리더는 전체 문구를 한 번에 읽게 한다.
   ways.setAttribute('role', 'img')
-  ways.setAttribute('aria-label', [...beats, $('.finale')].map((node) => node.textContent.trim()).join(' '))
+  ways.setAttribute('aria-label', beats.map((node) => node.textContent.trim()).join(' '))
   ways.classList.add('is-pinned')
   update()
   addEventListener('scroll', update, { passive: true })
-  addEventListener('resize', resize)
+  addEventListener('resize', update)
 }
 
 function createPost(post) {
@@ -153,5 +138,6 @@ setupMenu()
 setupCountdown()
 setupPosts()
 setupReveal()
+if (!still) startStory($('.story-scroll'))
 setupWays()
 setupHero()
