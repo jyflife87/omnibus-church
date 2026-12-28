@@ -2,6 +2,7 @@ const MINUTE_MS = 60_000
 const DAY_MS = 86_400_000
 const KST_OFFSET_MS = 9 * 60 * MINUTE_MS
 const SERVICE_HOUR = 11
+const SERVICE_MINUTE = 45
 const DAYS_IN_WEEK = 7
 
 /**
@@ -12,7 +13,7 @@ const DAYS_IN_WEEK = 7
 export function nextService(now) {
   const kst = new Date(now.getTime() + KST_OFFSET_MS)
   const daysUntilSunday = (DAYS_IN_WEEK - kst.getUTCDay()) % DAYS_IN_WEEK
-  const service = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate() + daysUntilSunday, SERVICE_HOUR) - KST_OFFSET_MS
+  const service = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate() + daysUntilSunday, SERVICE_HOUR, SERVICE_MINUTE) - KST_OFFSET_MS
   return new Date(service > now.getTime() ? service : service + DAYS_IN_WEEK * DAY_MS)
 }
 
