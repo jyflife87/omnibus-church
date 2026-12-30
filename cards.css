@@ -1,0 +1,144 @@
+/* 주일 말씀 — 주보 카드뉴스 캐러셀과 크게 보기 */
+
+/* 탭 내용에 불투명한 면을 주어 배경 파형(journey-canvas)이 글과 카드 위로 비치지 않게 한다. */
+.tabpanel {
+  margin-top: 1.5rem;
+  padding: 1.5rem clamp(1rem, 3vw, 2.25rem) 1.75rem;
+  background: var(--obsidian);
+  border-radius: 1.75rem;
+}
+
+.bulletin-current { margin-top: 0; color: var(--muted); font-size: 1rem; }
+
+.card-carousel {
+  position: relative;
+  margin: 1.5rem auto 0;
+  max-width: min(100%, 64rem);
+  --card-w: 76vw;
+}
+@media (min-width: 480px) { .card-carousel { --card-w: 19rem; } }
+@media (min-width: 860px) { .card-carousel { --card-w: 17rem; } }
+
+.card-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-block: 0.5rem 0.75rem;
+}
+.card-track::-webkit-scrollbar { display: none; }
+
+.card-slide { flex: 0 0 var(--card-w); scroll-snap-align: start; scroll-snap-stop: always; }
+
+.card-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgb(241 238 248 / 0.12);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--edge);
+  box-shadow: 0 1rem 2.25rem rgb(0 0 0 / 0.4);
+  cursor: zoom-in;
+  transition: border-color 200ms, box-shadow 200ms, opacity 200ms;
+  opacity: 0.6;
+}
+.card-slide.is-active .card-open {
+  opacity: 1;
+  border-color: var(--violet);
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.5), 0 0 0 1px rgb(167 139 250 / 0.4);
+}
+.card-open img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: contain; }
+
+.card-nav {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(21 19 28 / 0.72);
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 200ms;
+}
+.card-nav:hover { background: var(--violet-fill); }
+
+/* 캐러셀 좌우 버튼만 카드 위에 겹쳐 띄운다. 라이트박스의 버튼은 아래 컨트롤 줄에 평범하게 놓인다. */
+.card-carousel > .card-nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 2;
+}
+.card-carousel > .card-prev { left: 0.5rem; }
+.card-carousel > .card-next { right: 0.5rem; }
+
+/* 휴대폰에서는 손가락 넘기기가 기본이므로 겹치는 버튼을 숨긴다. */
+@media (pointer: coarse) {
+  .card-carousel > .card-nav { display: none; }
+}
+
+.card-position { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; text-align: center; }
+
+/* 지난 주보 — 묶음별로 쌓인다 */
+.bulletin-past { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--edge); }
+.bulletin-past-title { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.bulletin-past-item + .bulletin-past-item { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--edge); }
+.bulletin-past-current { margin-top: 0.35rem; color: var(--muted); font-size: 0.9375rem; }
+
+/* 크게 보기 */
+.card-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgb(11 10 15 / 0.97);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.card-lightbox[hidden] { display: none; }
+
+.card-lightbox-frame {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  /* 세로로는 화면 높이를, 가로로는 화면 폭을 거의 채우되 4:5 비율은 유지한다. */
+  width: min(90vw, calc((100svh - 8rem) * 4 / 5));
+}
+.card-lightbox-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  border: 1px solid rgb(241 238 248 / 0.12);
+  border-radius: 1rem;
+  background: var(--edge);
+}
+
+.card-lightbox-controls { display: flex; align-items: center; justify-content: center; gap: 1.5rem; }
+.card-lightbox-controls .card-position { margin-top: 0; min-width: 3.5rem; }
+
+.card-lightbox-close {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(21 19 28 / 0.72);
+  color: var(--text);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.card-lightbox-close:hover { background: var(--violet-fill); }

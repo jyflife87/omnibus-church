@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="story.css">
   <link rel="stylesheet" href="steps.css">
   <link rel="stylesheet" href="journey.css">
+  <link rel="stylesheet" href="cards.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -108,17 +109,39 @@
       <div class="messages-head">
         <h2 id="messages-title">주일 <em>말씀</em>.</h2>
         <div class="switch" role="group" aria-label="목록 종류">
-          <button type="button" data-label="설교" aria-pressed="true">설교</button>
-          <button type="button" data-label="주보" aria-pressed="false">주보</button>
+          <button type="button" data-label="설교" aria-pressed="false">설교</button>
+          <button type="button" data-label="주보" aria-pressed="true">주보</button>
         </div>
       </div>
-      <p class="post-status" role="status"></p>
-      <ol class="post-list"></ol>
+      <div class="tabpanel" data-panel="설교" hidden>
+        <p class="post-status" role="status"></p>
+        <ol class="post-list"></ol>
+      </div>
+      <div class="tabpanel tabpanel-bulletin" data-panel="주보">
+        <p class="bulletin-current" data-bulletin-current></p>
+        <div data-bulletin-current-carousel></div>
+        <div class="bulletin-past" data-bulletin-past hidden>
+          <h3 class="bulletin-past-title">지난 주보</h3>
+          <div data-bulletin-past-list></div>
+        </div>
+      </div>
       <div class="messages-links">
         <a class="button" href="https://www.youtube.com/@Our_Daily_Grace" target="_blank" rel="noopener noreferrer">유튜브 채널 바로가기</a>
         <a class="button button-quiet" href="https://www.instagram.com/omnibus_church" target="_blank" rel="noopener noreferrer">인스타그램 바로가기</a>
       </div>
     </section>
+
+    <div class="card-lightbox" data-card-lightbox role="dialog" aria-modal="true" aria-label="주보 카드 크게 보기" hidden>
+      <button type="button" class="card-lightbox-close" data-lightbox-close aria-label="닫기">✕</button>
+      <div class="card-lightbox-frame">
+        <img class="card-lightbox-image" data-lightbox-image src="" alt="">
+        <div class="card-lightbox-controls">
+          <button type="button" class="card-nav card-prev" data-lightbox-prev aria-label="이전 카드">‹</button>
+          <p class="card-position card-lightbox-position" data-lightbox-position aria-live="polite"></p>
+          <button type="button" class="card-nav card-next" data-lightbox-next aria-label="다음 카드">›</button>
+        </div>
+      </div>
+    </div>
 
     <section class="study stop" id="study" aria-labelledby="study-title">
       <div class="books">

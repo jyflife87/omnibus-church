@@ -1,3 +1,4 @@
+import { startCardCarousels } from './bulletin-cards.js'
 import { loadPosts } from './feed.js'
 import { startGather } from './gather.js'
 import { startJourney } from './journey.js'
@@ -102,34 +103,42 @@ function createPost(post) {
 }
 
 function setupPosts() {
-  const list = $('.post-list')
-  const status = $('.post-status')
   const tabs = $$('[data-label]')
+  const panels = $$('.tabpanel')
+  const sermonPanel = $('.tabpanel[data-panel="설교"]')
+  const list = sermonPanel.querySelector('.post-list')
+  const status = sermonPanel.querySelector('.post-status')
   let current = ''
 
   const render = (posts, message) => {
     list.replaceChildren(...posts.map(createPost))
     status.textContent = message
   }
-  const show = async (label) => {
-    current = label
-    tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.label === label)))
+  const loadSermons = async () => {
+    current = '설교'
     render([], '불러오는 중입니다.')
     try {
-      const posts = await loadPosts(BLOG_URL, label, POST_LIMIT)
-      if (current !== label) return
-      render(posts, posts.length > 0 ? '' : `아직 올라온 ${label} 글이 없습니다.`)
+      const posts = await loadPosts(BLOG_URL, '설교', POST_LIMIT)
+      if (current !== '설교') return
+      render(posts, posts.length > 0 ? '' : '아직 올라온 설교 글이 없습니다.')
     } catch {
-      if (current === label) render([], '목록을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.')
+      if (current === '설교') render([], '목록을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.')
     }
   }
+  const show = (label) => {
+    tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.label === label)))
+    panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== label })
+    if (label === '설교') loadSermons()
+    else current = '주보'
+  }
   tabs.forEach((tab) => tab.addEventListener('click', () => show(tab.dataset.label)))
-  show('설교')
+  show('주보')
 }
 
 setupMenu()
 setupCountdown()
 setupPosts()
+startCardCarousels(still)
 setupReveal()
 setupHero()
 if (!still) {
