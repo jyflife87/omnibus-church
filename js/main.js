@@ -1,10 +1,10 @@
 import { loadPosts } from './feed.js'
 import { startGather } from './gather.js'
+import { startJourney } from './journey.js'
 import { formatRemaining, nextService } from './schedule.js'
 import { addStops, startStepper } from './stepper.js'
 import { stepAt } from './steps.js'
 import { startStory } from './story.js'
-import { startWays } from './ways.js'
 
 const BLOG_URL = 'https://omnibuschurch.blogspot.com'
 const POST_LIMIT = 6
@@ -135,6 +135,6 @@ setupHero()
 if (!still) {
   document.documentElement.classList.add('is-stepped')
   startStory($('.story-scroll'))
-  startWays($('.ways'))
+  startJourney($$('section.stop'))
   startStepper()
 }

@@ -17,5 +17,5 @@ i.stop { position: absolute; z-index: -1; left: 0; width: 100%; height: 100vh; h
   .is-stepped .stop { scroll-snap-align: start; scroll-snap-stop: always; }
   .is-stepped .site-footer { scroll-snap-align: end; }
   /* 휴대폰 주소창이 접히며 늘어난 만큼 비워, 다음 장면이 아래에 비치지 않게 한다. */
-  .is-stepped .hero, .is-stepped .story-scroll, .is-stepped .ways { box-sizing: content-box; padding-bottom: calc(100lvh - 100svh); }
+  .is-stepped .hero, .is-stepped .story-scroll { box-sizing: content-box; padding-bottom: calc(100lvh - 100svh); }
 }

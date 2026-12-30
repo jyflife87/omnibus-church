@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="ways.css">
   <link rel="stylesheet" href="story.css">
   <link rel="stylesheet" href="steps.css">
+  <link rel="stylesheet" href="journey.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -96,7 +97,11 @@
     </section>
 
     <section class="about stop" id="about" aria-labelledby="about-title">
-      <h2 id="about-title" data-reveal>성경의 <em>이야기</em>를<br>우리의 <em>이야기</em>로.</h2>
+      <picture class="stage-photo">
+        <source media="(max-aspect-ratio: 3/5)" srcset="images/stage-tall.webp" width="900" height="1200">
+        <img src="images/stage.webp" width="1300" height="1399" alt="무대 위 화면에 적힌 글: 극작가 겸 제작자 성부 하나님, 주연 성자 예수님, 총감독 성령님, 조감독 목회자, 대본 성경, 신학 극작술, 교리 상연 지도, 복음의 연극단 교회" loading="lazy" decoding="async">
+      </picture>
+      <h2 id="about-title"><span class="tale">성경의 <em>이야기</em>를</span><br><span class="ours"><span>우리의</span> <em>이야기</em><span>로.</span></span></h2>
     </section>
 
     <section class="messages stop" id="messages" aria-labelledby="messages-title">
@@ -116,6 +121,11 @@
     </section>
 
     <section class="study stop" id="study" aria-labelledby="study-title">
+      <div class="books">
+        <div><img class="book-2" src="images/book-depression.webp" width="460" height="690" alt="영적 침체, 마틴 로이드 존스" loading="lazy" decoding="async"><img class="book-1" src="images/book-grace.webp" width="460" height="667" alt="은혜는 대대로, 레이 오틀런드와 자니 오틀런드" loading="lazy" decoding="async"></div>
+        <div><img class="book-3" src="images/book-revival.webp" width="460" height="709" alt="부흥, 마틴 로이드 존스" loading="lazy" decoding="async"><img class="book-4" src="images/book-ai.webp" width="460" height="690" alt="" loading="lazy" decoding="async"></div>
+        <div><img class="book-5" src="images/book-church.webp" width="460" height="634" alt="참된 교회로 돌아오라, 박순용" loading="lazy" decoding="async"></div>
+      </div>
       <div class="study-head" data-reveal>
         <h2 id="study-title">함께 <em>공부</em>하고,<br>함께 <em>기도</em>합니다.</h2>
         <p>2027년 1/4분기 스터디</p>
@@ -129,16 +139,12 @@
       <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSfnh3LxFbmByALm30nIMD8zYIfE9xmiShKtQxorIwlvYrBN1g/viewform" target="_blank" rel="noopener noreferrer">스터디 신청하기</a>
     </section>
 
-    <section class="answer" aria-label="청종, 경청, 증언">
-      <div class="ways">
-        <div class="ways-stage">
-          <ul>
-            <li class="beat beat-god"><strong>하나님께</strong> <span>청종.</span></li>
-            <li class="beat beat-neighbor"><strong>이웃에게</strong> <span>경청.</span></li>
-            <li class="beat beat-world"><strong>세상에서</strong> <span>증언.</span><i></i></li>
-          </ul>
-        </div>
-      </div>
+    <section class="answer stop" id="answer" aria-label="청종, 경청, 증언">
+      <ul class="ways">
+        <li class="beat beat-god"><strong>하나님께</strong> <span>청종.</span></li>
+        <li class="beat beat-neighbor"><strong>이웃에게</strong> <span>경청.</span></li>
+        <li class="beat beat-world"><strong>세상에서</strong> <span>증언.</span></li>
+      </ul>
     </section>
 
     <section class="visit stop" id="visit" aria-labelledby="visit-title">

@@ -1,0 +1,85 @@
+/* 이야기 뒤의 화면들: 같은 점들이 배경에 남아 모양만 바뀐다. */
+.journey-canvas { position: fixed; z-index: 1; inset: 0 0 auto; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; visibility: hidden; }
+.journey-canvas.is-shown { visibility: visible; }
+.is-stepped section.stop { position: relative; }
+.is-stepped section.stop > * { position: relative; z-index: 2; }
+.is-stepped .site-footer { z-index: 2; }
+.is-stepped .messages { background: var(--night); }
+/* 글이 올라온 뒤에는 음파가 글을 가리지 않게 한다. */
+.is-stepped .messages:has(.post) { background: none; }
+.is-stepped .messages:has(.post) .post-list { background: var(--night); }
+
+/* 주일의 흐름이 차례로 이어진다 */
+.is-stepped .sunday li::before, .is-stepped .sunday li::after, .is-stepped .sunday li > * { opacity: 0; }
+.is-stepped .is-here .sunday li::before { animation: pop 500ms var(--ease) calc(500ms + var(--turn) * 380ms) forwards; }
+.is-stepped .is-here .sunday li > * { animation: rise 700ms var(--ease) calc(560ms + var(--turn) * 380ms) forwards; }
+.is-stepped .is-here .sunday li::after { opacity: 1; animation: grow 400ms ease-in-out calc(660ms + var(--turn) * 380ms) backwards; transform-origin: 0 0; }
+.sunday li { --turn: 0; } .sunday li:nth-child(2) { --turn: 1; } .sunday li:nth-child(3) { --turn: 2; } .sunday li:nth-child(4) { --turn: 3; }
+@keyframes pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(0.8rem); } to { opacity: 1; transform: none; } }
+@keyframes grow { from { transform: scaleX(0); } }
+
+/* 성경의 이야기를 우리의 이야기로: 어두운 무대에 불이 켜지고, '이야기'가 아랫줄로 내려온다 */
+.about { overflow: clip; }
+.about h2 span, .about h2 em { display: inline-block; }
+.is-stepped .about .ours { opacity: 1; }
+.stage-photo { margin-bottom: 2rem; }
+.stage-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.is-stepped section .stage-photo { position: absolute; z-index: 0; inset: 0 0 0 auto; width: min(62vw, 100vh); margin: 0; -webkit-mask: linear-gradient(90deg, transparent, #000 45%); mask: linear-gradient(90deg, transparent, #000 45%); }
+.is-stepped .stage-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--night), transparent 18%, transparent 84%, var(--night)), rgb(76 29 149 / 0.1); }
+.is-stepped .stage-photo img { opacity: 0; filter: brightness(0.78) saturate(0.95); }
+.is-stepped .is-here .stage-photo img { animation: lights-on 1500ms 250ms ease-out forwards, drift 14s 250ms ease-out both; }
+@keyframes lights-on { 0% { opacity: 0; } 18% { opacity: 0.45; } 26% { opacity: 0.15; } 48% { opacity: 0.8; } 56% { opacity: 0.6; } 100% { opacity: 1; } }
+@keyframes drift { from { transform: scale(1.07); } }
+.is-stepped .about h2 span:not(.ours), .is-stepped .about h2 em { opacity: 0; }
+.is-stepped .is-here .tale { animation: rise 800ms var(--ease) 350ms forwards; }
+.is-stepped .is-here .tale em { animation: rise 1ms forwards; }
+.is-stepped .is-here .ours em { animation: hand-down 900ms cubic-bezier(0.65, 0, 0.2, 1) 1250ms forwards; }
+.is-stepped .is-here .ours span { animation: rise 700ms var(--ease) 1950ms forwards; }
+@keyframes hand-down { from { opacity: 0; transform: translateY(-1.12em); } 12% { opacity: 1; } to { opacity: 1; transform: none; } }
+
+/* 스터디: 함께 읽는 책들 */
+.study { overflow: clip; }
+.study-list li { grid-template-columns: 1fr auto; }
+.study-list li span { grid-column: 2; grid-row: 1; }
+.study-list li p { grid-column: 1 / -1; }
+.books { display: flex; gap: 0.75rem; margin-bottom: 2rem; }
+.books div { display: contents; }
+.books img { display: block; width: 5rem; height: auto; border-radius: 3px; }
+.is-stepped section .books { position: absolute; z-index: 0; top: 50%; right: 1.5vw; width: 42vw; margin: 0; translate: 0 -50%; rotate: 8deg; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4vw; }
+.is-stepped .books div { display: grid; gap: 1.4vw; align-content: center; }
+.is-stepped .books div:nth-child(1) { translate: 0 5vh; } .is-stepped .books div:nth-child(2) { translate: 0 -4vh; } .is-stepped .books div:nth-child(3) { translate: 0 3vh; }
+.is-stepped .books img { width: 100%; opacity: 0; box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.6); filter: brightness(var(--shade)); transition: filter 400ms, scale 600ms var(--ease); }
+.is-stepped .books div:nth-child(1) { --shade: 0.5; } .is-stepped .books div:nth-child(2) { --shade: 0.7; } .is-stepped .books div:nth-child(3) { --shade: 0.8; }
+.is-stepped .is-here .books img { animation: book-in 1300ms var(--ease) calc(250ms + var(--turn) * 170ms) forwards; }
+.book-1 { --turn: 0; } .book-2 { --turn: 1; } .book-3 { --turn: 2; } .book-4 { --turn: 3; } .book-5 { --turn: 4; }
+@keyframes book-in { from { opacity: 0; transform: translateY(var(--rise, 45vh)) rotate(10deg); } to { opacity: 1; transform: none; } }
+.is-stepped .books .book-4 { filter: brightness(2.1) contrast(0.95); }
+/* 과목을 가리키면 그 책이 앞으로 나온다. */
+.is-stepped .study:has(li:nth-child(1):hover) .book-1, .is-stepped .study:has(li:nth-child(2):hover) :is(.book-2, .book-3),
+.is-stepped .study:has(li:nth-child(3):hover) .book-4, .is-stepped .study:has(li:nth-child(4):hover) .book-5 { filter: none; scale: 1.06; }
+
+@media (orientation: landscape) {
+  .is-stepped .study.stop { padding-block: clamp(4.75rem, 9vh, 8rem) clamp(2rem, 6vh, 8rem); }
+  .is-stepped .study h2 { font-size: min(4.8vw, 9vh, 5rem); }
+  .is-stepped .study-head { display: grid; justify-content: start; gap: 0.75rem; }
+  .is-stepped .study-list { width: min(48vw, 46rem); margin-block: clamp(1rem, 3vh, 3rem); }
+  .is-stepped .study-list li { row-gap: 0; padding-block: clamp(0.6rem, 1.5vh, 1.25rem); }
+  .is-stepped .study-list h3 { font-size: clamp(1.25rem, 1.9vw, 1.8rem); }
+  .is-stepped .study-list p { font-size: 1.0625rem; }
+}
+@media (orientation: portrait) {
+  .is-stepped .about.stop { align-content: start; }
+  .is-stepped section .stage-photo { inset: auto 0 0; width: 100%; height: 68vh; height: 68svh; -webkit-mask: linear-gradient(180deg, transparent, #000 32%); mask: linear-gradient(180deg, transparent, #000 32%); }
+  /* 휴대폰에서는 책을 머리글 아래에 한 줄로 늘어놓고 제목이 그 위에 얹힌다. */
+  .is-stepped .study.stop { padding-top: calc(3.5rem + 33vw); }
+  .is-stepped section .books { top: calc(3.5rem + 1vw); right: -4vw; width: 108vw; translate: none; rotate: 4deg; display: flex; gap: 2.5vw; }
+  .is-stepped section .books div { display: contents; }
+  .is-stepped .books { --rise: 8vh; }
+  .is-stepped .books img { width: 19.6vw; align-self: center; filter: brightness(0.78); }
+  .is-stepped .books::after { content: ""; position: absolute; inset: 40% -10% -12%; rotate: -4deg; background: linear-gradient(0deg, var(--night) 12%, transparent); }
+}
+@media (max-width: 820px) {
+  .is-stepped .is-here .sunday li::after { animation-name: grow-down; }
+  @keyframes grow-down { from { transform: scaleY(0); } }
+}
