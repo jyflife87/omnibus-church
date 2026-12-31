@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>올해의 한 권 | 옴니버스교회</title>
+<meta name="description" content="성경에서 한 권을 뽑아 일주일 동안 함께 읽습니다.">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="canonical" href="https://www.omnibuschurch.com/onebook/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="옴니버스교회">
+<meta property="og:title" content="올해의 한 권">
+<meta property="og:description" content="성경에서 한 권을 뽑아 일주일 동안 함께 읽습니다.">
+<meta property="og:url" content="https://www.omnibuschurch.com/onebook/">
+<meta property="og:image" content="https://www.omnibuschurch.com/onebook/og/index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./style.css?v=b7e34d7c">
+</head>
+<body hidden>
+<header class="top wrap" style="padding-bottom:0"><a href="./">올해의 한 권</a><a href="https://www.omnibuschurch.com/">옴니버스교회</a></header>
+<main class="wrap">
+  <section class="intro">
+    <h1>올해의 한 권</h1>
+    <p>성경 전체를 66장의 카드에 담았습니다. 한 장을 뽑아 일주일 동안 읽습니다. 점괘가 아니라 읽기로의 초대입니다.</p>
+  </section>
+  <section id="waiting" hidden>
+    <h2>오늘 밤 11시 59분에 열립니다</h2>
+    <p id="time-left"></p>
+    <p>이 화면을 켜 두면 11시 59분에 저절로 열립니다. 나중에 같은 링크로 다시 들어와도 됩니다.</p>
+  </section>
+  <div id="shelf" role="group" aria-label="이름이 가려진 책 66권"></div>
+  <div class="pick">
+    <button class="button" id="draw" type="button" disabled>책을 한 권 골라 주세요</button>
+    <p id="hint" role="status">한 사람이 한 번만 뽑습니다.</p>
+  </div>
+</main>
+<div class="reveal" id="reveal" role="dialog" aria-modal="true" aria-labelledby="reveal-name" hidden>
+  <div class="cover"><small id="reveal-group"></small><strong id="reveal-name"></strong></div>
+  <a class="button" id="open" href="./">펼쳐 보기</a>
+</div>
+<noscript>책을 뽑으려면 자바스크립트를 켜 주세요.</noscript>
+<script type="application/json" id="books">[{"slug": "genesis-1", "name": "창세기 1-11장", "group": "율법서"}, {"slug": "genesis-2", "name": "창세기 12-50장", "group": "율법서"}, {"slug": "exodus-1", "name": "출애굽기 1-18장", "group": "율법서"}, {"slug": "exodus-2", "name": "출애굽기 19-40장", "group": "율법서"}, {"slug": "leviticus", "name": "레위기", "group": "율법서"}, {"slug": "numbers-1", "name": "민수기 1-25장", "group": "율법서"}, {"slug": "numbers-2", "name": "민수기 26-36장", "group": "율법서"}, {"slug": "deuteronomy", "name": "신명기", "group": "율법서"}, {"slug": "joshua", "name": "여호수아", "group": "역사서"}, {"slug": "judges", "name": "사사기", "group": "역사서"}, {"slug": "ruth", "name": "룻기", "group": "역사서"}, {"slug": "1samuel", "name": "사무엘상", "group": "역사서"}, {"slug": "2samuel", "name": "사무엘하", "group": "역사서"}, {"slug": "1kings", "name": "열왕기상", "group": "역사서"}, {"slug": "2kings", "name": "열왕기하", "group": "역사서"}, {"slug": "1chronicles", "name": "역대상", "group": "역사서"}, {"slug": "2chronicles", "name": "역대하", "group": "역사서"}, {"slug": "ezra", "name": "에스라", "group": "역사서"}, {"slug": "nehemiah", "name": "느헤미야", "group": "역사서"}, {"slug": "esther", "name": "에스더", "group": "역사서"}, {"slug": "job", "name": "욥기", "group": "시가서"}, {"slug": "psalms-1", "name": "시편 1권", "group": "시가서"}, {"slug": "psalms-2", "name": "시편 2권", "group": "시가서"}, {"slug": "psalms-3", "name": "시편 3권", "group": "시가서"}, {"slug": "psalms-4", "name": "시편 4권", "group": "시가서"}, {"slug": "psalms-5", "name": "시편 5권", "group": "시가서"}, {"slug": "proverbs", "name": "잠언", "group": "시가서"}, {"slug": "ecclesiastes", "name": "전도서", "group": "시가서"}, {"slug": "songofsongs", "name": "아가", "group": "시가서"}, {"slug": "isaiah-1", "name": "이사야 1-39장", "group": "대선지서"}, {"slug": "isaiah-2", "name": "이사야 40-66장", "group": "대선지서"}, {"slug": "jeremiah-1", "name": "예레미야 1-25장", "group": "대선지서"}, {"slug": "jeremiah-2", "name": "예레미야 26-52장", "group": "대선지서"}, {"slug": "lamentations", "name": "예레미야애가", "group": "대선지서"}, {"slug": "ezekiel-1", "name": "에스겔 1-24장", "group": "대선지서"}, {"slug": "ezekiel-2", "name": "에스겔 25-48장", "group": "대선지서"}, {"slug": "daniel", "name": "다니엘", "group": "대선지서"}, {"slug": "hosea", "name": "호세아", "group": "소선지서"}, {"slug": "joel-obadiah", "name": "요엘·오바댜", "group": "소선지서"}, {"slug": "amos", "name": "아모스", "group": "소선지서"}, {"slug": "jonah-nahum", "name": "요나·나훔", "group": "소선지서"}, {"slug": "micah", "name": "미가", "group": "소선지서"}, {"slug": "habakkuk-zephaniah", "name": "하박국·스바냐", "group": "소선지서"}, {"slug": "haggai-malachi", "name": "학개·말라기", "group": "소선지서"}, {"slug": "zechariah", "name": "스가랴", "group": "소선지서"}, {"slug": "matthew", "name": "마태복음", "group": "복음서와 사도행전"}, {"slug": "mark", "name": "마가복음", "group": "복음서와 사도행전"}, {"slug": "luke", "name": "누가복음", "group": "복음서와 사도행전"}, {"slug": "john", "name": "요한복음", "group": "복음서와 사도행전"}, {"slug": "acts", "name": "사도행전", "group": "복음서와 사도행전"}, {"slug": "romans", "name": "로마서", "group": "바울서신"}, {"slug": "1corinthians", "name": "고린도전서", "group": "바울서신"}, {"slug": "2corinthians", "name": "고린도후서", "group": "바울서신"}, {"slug": "galatians", "name": "갈라디아서", "group": "바울서신"}, {"slug": "ephesians", "name": "에베소서", "group": "바울서신"}, {"slug": "philippians", "name": "빌립보서", "group": "바울서신"}, {"slug": "colossians-philemon", "name": "골로새서·빌레몬서", "group": "바울서신"}, {"slug": "thessalonians", "name": "데살로니가전·후서", "group": "바울서신"}, {"slug": "1timothy-titus", "name": "디모데전서·디도서", "group": "바울서신"}, {"slug": "2timothy", "name": "디모데후서", "group": "바울서신"}, {"slug": "hebrews", "name": "히브리서", "group": "일반서신과 계시록"}, {"slug": "james", "name": "야고보서", "group": "일반서신과 계시록"}, {"slug": "1peter", "name": "베드로전서", "group": "일반서신과 계시록"}, {"slug": "2peter-jude", "name": "베드로후서·유다서", "group": "일반서신과 계시록"}, {"slug": "123john", "name": "요한일·이·삼서", "group": "일반서신과 계시록"}, {"slug": "revelation", "name": "요한계시록", "group": "일반서신과 계시록"}]</script>
+<script type="module" src="./shelf.js?v=b7e34d7c"></script>
+</body>
+</html>
