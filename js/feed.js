@@ -25,6 +25,7 @@ function toPost(entry) {
     date: (entry.published?.$t ?? '').slice(0, 10).replaceAll('-', '.'),
     excerpt: toPlainText(entry.summary?.$t ?? ''),
     url,
+    ...(entry.category && { labels: entry.category.map(({ term }) => term) }),
   }
 }
 
@@ -40,7 +41,7 @@ function isFromBlog(url, blogUrl) {
  * Blogger 응답을 화면에 쓸 글 목록으로 바꾼다.
  * @param {any} data
  * @param {string} blogUrl 이 블로그로 가는 링크만 받아들인다
- * @returns {{title: string, date: string, excerpt: string, url: string}[]}
+ * @returns {{title: string, date: string, excerpt: string, url: string, labels?: string[]}[]} labels는 라벨이 있는 글에만 있다
  */
 export function parseFeed(data, blogUrl) {
   if (!data?.feed) throw new Error('블로그 응답 형식이 예상과 다릅니다.')

@@ -32,6 +32,37 @@ function voice(index, { width, height }, seconds) {
   return { x: width * (0.05 + along * 0.9), y: height * 0.83 + side * height * 0.115 * envelope * (0.18 + 0.82 * beat) }
 }
 
+/** 집이 놓일 자리. 제목 줄 오른쪽의 빈 곳이고, 공과 칸 바로 위에 선다. */
+function homeOf(size) {
+  const { width, height } = size
+  if (!isWide(size)) return { x: width * 0.84, top: height * 0.085, tall: height * 0.07 }
+  const tall = height * 0.2
+  return { x: width * 0.84, top: height * 0.34 - tall, tall }
+}
+
+// 지붕 두 면, 벽, 바닥, 벽. 가로는 집 높이에 견준 길이, 세로는 지붕 꼭대기 0에서 바닥 1까지.
+const HOUSE = [[[-0.62, 0.48], [0, 0]], [[0, 0], [0.62, 0.48]], [[-0.45, 0.36], [-0.45, 1]], [[-0.45, 1], [0.45, 1]], [[0.45, 1], [0.45, 0.36]]]
+// 선마다 한 몫, 집 안의 빛에 두 몫씩 점을 나눈다.
+const HOUSE_PARTS = HOUSE.length + 2
+const HOUSE_STEPS = Math.ceil(DOT_COUNT / HOUSE_PARTS) - 1
+
+/** 울리던 말씀이 우리 집에 모여 집 안의 빛이 된다. */
+function home(index, size, seconds) {
+  const { x, top, tall } = homeOf(size)
+  const place = (across, down) => ({ x: x + across * tall, y: top + down * tall })
+  const part = index % HOUSE_PARTS
+  const turn = Math.floor(index / HOUSE_PARTS)
+  if (part >= HOUSE.length) {
+    const order = (part - HOUSE.length) * HOUSE_STEPS + turn
+    const radius = 0.17 * Math.sqrt(order / (HOUSE_STEPS * 2))
+    const angle = order * GOLDEN * TAU + seconds * 0.15
+    return place(Math.cos(angle) * radius, 0.66 + Math.sin(angle) * radius)
+  }
+  const [[fromX, fromY], [toX, toY]] = HOUSE[part]
+  const along = turn / HOUSE_STEPS
+  return place(fromX + (toX - fromX) * along, fromY + (toY - fromY) * along)
+}
+
 /** 책장 사이를 떠다니는 빛. */
 function dust(index, { width, height }, seconds) {
   return {
@@ -86,7 +117,7 @@ function light(index, size, seconds) {
   return { x: x + Math.cos(angle) * radius, y: y + Math.sin(angle) * radius }
 }
 
-const FORMS = { beam, voice, dust, upright, cross, world, light }
+const FORMS = { beam, voice, home, dust, upright, cross, world, light }
 
 // dots, bars, vertical, horizontal, rays, glow: 장면마다 보이는 것의 세기
 const DARK = { dots: 0, bars: 0, vertical: 0, horizontal: 0, rays: 0, glow: 0 }
@@ -94,6 +125,7 @@ export const LEVELS = {
   none: DARK,
   beam: { ...DARK, dots: 0.75 },
   voice: { ...DARK, dots: 0.9, bars: 0.5 },
+  home: { ...DARK, dots: 0.95 },
   dust: { ...DARK, dots: 0.45 },
   upright: { ...DARK, dots: 0.9, vertical: 1 },
   cross: { ...DARK, dots: 0.9, vertical: 1, horizontal: 1 },
@@ -105,6 +137,7 @@ export const LEVELS = {
 export const TIMELINES = {
   about: [{ form: 'beam', at: 0 }],
   messages: [{ form: 'voice', at: 0 }],
+  family: [{ form: 'home', at: 0 }],
   study: [{ form: 'dust', at: 0 }],
   answer: [{ form: 'upright', at: 0 }, { form: 'cross', at: 1300 }, { form: 'world', at: 2600 }],
   visit: [{ form: 'light', at: 0 }],

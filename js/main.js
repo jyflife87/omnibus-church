@@ -1,4 +1,5 @@
 import { startCardCarousels } from './bulletin-cards.js'
+import { startFamily } from './family.js'
 import { loadPosts } from './feed.js'
 import { startGather } from './gather.js'
 import { startJourney } from './journey.js'
@@ -139,6 +140,7 @@ setupMenu()
 setupCountdown()
 setupPosts()
 startCardCarousels(still)
+startFamily($('#family'), BLOG_URL)
 setupReveal()
 setupHero()
 if (!still) {
