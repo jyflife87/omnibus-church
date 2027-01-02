@@ -86,6 +86,13 @@
 
 .card-position { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; text-align: center; }
 
+/* 카드 아래 단추 줄 — PDF나 큰 글씨 화면이 있는 주에만 나온다 */
+.bulletin-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.25rem; }
+/* 휴대폰에서는 두 단추가 한 줄을 똑같이 나눠 쓴다. */
+@media (max-width: 520px) {
+  .bulletin-actions .button { flex: 1; justify-content: center; padding-inline: 0.75rem; }
+}
+
 /* 지난 주보 — 묶음별로 쌓인다 */
 .bulletin-past { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--edge); }
 .bulletin-past-title { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--text); }

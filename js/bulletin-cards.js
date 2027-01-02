@@ -32,7 +32,32 @@ function createCardSlide(folder, card, index) {
   return li
 }
 
-/** 주보 한 묶음(이번 주 또는 지난 주 한 건)의 캐러셀 DOM을 만든다. */
+function createFileButton(bulletin, file, text, className) {
+  const link = document.createElement('a')
+  link.className = className
+  link.href = bulletin.folder + file
+  link.textContent = text
+  // 화면을 읽어 주는 기능에서는 어느 주의 주보인지도 들리게 한다.
+  link.setAttribute('aria-label', `${bulletin.label} 주보, ${text}`)
+  return link
+}
+
+/** 카드 아래 단추 줄을 만든다. 주보 항목에 적힌 파일의 단추만 넣고, 둘 다 없는 주에는 null을 돌려준다. */
+function createActions(bulletin) {
+  if (!bulletin.pdf && !bulletin.page) return null
+  const actions = document.createElement('div')
+  actions.className = 'bulletin-actions'
+  if (bulletin.pdf) {
+    const pdf = createFileButton(bulletin, bulletin.pdf, 'PDF로 보기', 'button')
+    pdf.target = '_blank'
+    pdf.rel = 'noopener'
+    actions.append(pdf)
+  }
+  if (bulletin.page) actions.append(createFileButton(bulletin, bulletin.page, '큰 글씨로 보기', 'button button-quiet'))
+  return actions
+}
+
+/** 주보 한 묶음(이번 주 또는 지난 주 한 건)의 캐러셀, 장수 표시, 단추 줄을 화면에 놓을 차례대로 만든다. */
 function createCarousel(bulletin) {
   const wrap = document.createElement('div')
   wrap.className = 'card-carousel'
@@ -68,7 +93,7 @@ function createCarousel(bulletin) {
   position.setAttribute('aria-live', 'polite')
   position.textContent = `1 / ${bulletin.cards.length}`
 
-  return { wrap, position }
+  return [wrap, position, createActions(bulletin)].filter(Boolean)
 }
 
 /** BULLETINS 목록에서 이번 주 묶음과 지난 주보 묶음을 만들어 각 자리에 넣는다. */
@@ -78,8 +103,7 @@ function renderBulletins() {
   const currentCaption = document.querySelector('[data-bulletin-current]')
   const currentMount = document.querySelector('[data-bulletin-current-carousel]')
   currentCaption.textContent = `이번 주 주보 · ${current.label}`
-  const currentCarousel = createCarousel(current)
-  currentMount.append(currentCarousel.wrap, currentCarousel.position)
+  currentMount.append(...createCarousel(current))
 
   const pastSection = document.querySelector('[data-bulletin-past]')
   if (past.length === 0) {
@@ -94,8 +118,7 @@ function renderBulletins() {
     const caption = document.createElement('p')
     caption.className = 'bulletin-past-current'
     caption.textContent = bulletin.label
-    const carousel = createCarousel(bulletin)
-    item.append(caption, carousel.wrap, carousel.position)
+    item.append(caption, ...createCarousel(bulletin))
     pastList.append(item)
   })
 }
